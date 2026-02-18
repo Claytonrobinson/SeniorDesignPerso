@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalyst Dashboard</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="dashboard">
+    <header>
+      <h1>Catalyst Discovery Dashboard</h1>
+      <p class="subtitle">UI connected to the keyword prototype + database</p>
+    </header>
+
+    <!-- Horizontal pan control -->
+    <section class="pan-bar card">
+      <div class="pan-left">
+        <strong>Pan View</strong>
+        <span class="pan-hint">← drag to move left/right →</span>
+      </div>
+      <input id="panSlider" type="range" min="0" max="100" value="0" />
+    </section>
+
+    <!-- Scrollable viewport -->
+    <div id="panViewport" class="pan-viewport">
+      <main id="panContent" class="layout">
+
+        <!-- LEFT: SEARCH CONTROLS -->
+        <section class="card controls">
+          <h2>Search Controls</h2>
+
+          <div class="input-group">
+            <input type="file" id="pdfUpload" accept="application/pdf" class="modern-input" />
+            <button id="uploadBtn" class="modern-button">Upload PDF</button>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="text"
+              id="searchQuery"
+              placeholder="Keyword (e.g., nickel, ZrO2, WO3)"
+              class="modern-input"
+            />
+            <button id="searchBtn" class="modern-button">Search</button>
+          </div>
+
+          <div class="small-note" id="docStatus">No document uploaded.</div>
+
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="dedupe" checked />
+              Deduplicate matches
+            </label>
+
+            <label class="toggle">
+              <input type="checkbox" id="abstracts" checked />
+              Search abstracts too
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="mode-box">
+            <div class="mode-title">Search Mode</div>
+            <label class="toggle">
+              <input type="radio" name="searchMode" id="modeUploaded" checked />
+              Uploaded PDF
+            </label>
+            <label class="toggle">
+              <input type="radio" name="searchMode" id="modeAll" />
+              All Papers (SD/data)
+            </label>
+
+            <div class="mode-note">
+              “All Papers” searches every PDF in your <code>SD/data</code> folder.
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="health-row">
+            <button id="healthBtn" class="modern-button secondary">Check Backend</button>
+            <span id="healthText" class="health-text">Not checked</span>
+          </div>
+        </section>
+
+        <!-- MIDDLE: MATCHES -->
+        <section class="card results">
+          <div class="results-header">
+            <h2>Matches</h2>
+            <span id="resultCount" class="count-pill">0</span>
+          </div>
+
+          <p class="section-note">
+            Results show page + snippet. Keyword is highlighted.
+          </p>
+
+          <ul id="results" class="results-list">
+            <li class="placeholder">Upload a PDF or choose “All Papers”, then search.</li>
+          </ul>
+        </section>
+
+        <!-- RIGHT: OPTIMIZATION -->
+        <section class="card optimize">
+          <h2>Optimization (Mock)</h2>
+          <p class="section-note">Simulated Bayesian optimization curve.</p>
+
+          <div class="input-group">
+            <input type="text" id="metal" placeholder="e.g., Ni-Mo" class="modern-input" />
+            <input type="number" id="iterations" value="8" min="1" max="20" class="modern-input" />
+            <button id="optBtn" class="modern-button">Run Optimization</button>
+          </div>
+
+          <div class="chart-wrapper">
+            <canvas id="yieldChart"></canvas>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

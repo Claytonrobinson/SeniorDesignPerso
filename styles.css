@@ -1,0 +1,290 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+header {
+  background: #2e7d32;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 0.2px;
+}
+
+.subtitle { font-size: 1.05em; opacity: 0.92; margin-top: 6px; }
+
+/* Cards */
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s;
+  min-width: 0;
+}
+
+.card:hover { transform: translateY(-3px); }
+
+h2 { color: #2e7d32; margin-bottom: 12px; font-size: 1.55em; }
+
+.section-note {
+  font-size: 0.95em;
+  color: #444;
+  margin-bottom: 12px;
+  background: #f0f8f0;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border-left: 4px solid #2e7d32;
+}
+
+/* Inputs */
+.input-group { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.modern-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  min-width: 140px;
+  background: #fff;
+}
+
+.modern-input:focus { border-color: #2e7d32; outline: none; }
+
+.modern-button {
+  padding: 10px 18px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.modern-button:hover { background: #205723; }
+
+.modern-button.secondary {
+  background: #1f6f6f;
+}
+.modern-button.secondary:hover {
+  background: #165555;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 360px 520px 420px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Make panning meaningful by allowing content wider than viewport */
+#panContent {
+  min-width: 1320px;
+  padding: 0 22px 28px;
+}
+
+/* Left panel */
+.small-note {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4f7f4;
+  border: 1px solid #e2e8e2;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.toggle-row { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.toggle { display: flex; align-items: center; gap: 10px; font-size: 0.98em; color: #222; }
+
+.divider {
+  height: 1px;
+  background: #eee;
+  margin: 16px 0;
+}
+
+.mode-box {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.mode-title {
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 8px;
+}
+
+.mode-note {
+  margin-top: 8px;
+  font-size: 0.9em;
+  color: #444;
+  line-height: 1.3;
+}
+
+.mode-note code {
+  background: #eef6ee;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid #d7ead7;
+}
+
+.health-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.health-text {
+  font-size: 0.95em;
+  color: #333;
+  opacity: 0.9;
+}
+
+/* Matches */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #d7ead7;
+  background: #eef6ee;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.results-list {
+  list-style: none;
+  max-height: 470px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  padding: 8px;
+}
+
+.results-list li.placeholder {
+  padding: 12px;
+  color: #555;
+}
+
+.result-item {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 6px;
+  line-height: 1.35;
+}
+
+.result-meta {
+  font-size: 0.9em;
+  color: #2e7d32;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+mark {
+  background: #fff3a6;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+/* Chart */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 60%;
+  margin-top: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.chart-wrapper canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Pan UI */
+.pan-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 22px 0;
+  padding: 12px 14px;
+}
+
+.pan-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.pan-hint {
+  font-size: 0.9em;
+  color: #2e7d32;
+  opacity: 0.85;
+}
+
+#panSlider { width: 320px; }
+
+.pan-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 18px 0 20px;
+  scroll-behavior: smooth;
+}
+
+.pan-viewport::-webkit-scrollbar { height: 10px; }
+.pan-viewport::-webkit-scrollbar-thumb {
+  background: rgba(46, 125, 50, 0.35);
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  body { padding: 12px; }
+  .dashboard { border-radius: 12px; }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  #panContent { min-width: 0; padding: 0 14px 24px; }
+  #panSlider { width: 180px; }
+}
